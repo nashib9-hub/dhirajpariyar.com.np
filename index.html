@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dhiraj Pariyar - Portfolio & Dashboard</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -37,11 +37,10 @@
         </ul>
 
         <!-- Language Switcher Button -->
-       <!-- Language Switcher Button -->
         <div class="lang-switch-container">
             <button id="lang-toggle-btn" class="lang-btn" type="button">
-    <i class="fa-solid fa-globe"></i> <span id="lang-label">नेपाली</span>
-</button>
+                <i class="fa-solid fa-globe"></i> <span id="lang-label">नेपाली</span>
+            </button>
         </div>
 
         <div class="hamburger">
@@ -457,12 +456,23 @@
 
                 <div class="form-grid">
                     <label>
-                        Title (English)
+                        Heading / Title (English)
                         <input type="text" id="crud-title-en" required>
                     </label>
                     <label>
-                        Title (Nepali)
+                        Heading / Title (Nepali)
                         <input type="text" id="crud-title-ne" required>
+                    </label>
+                </div>
+
+                <div class="form-grid">
+                    <label>
+                        Caption Heading (English, optional)
+                        <input type="text" id="crud-caption-en" placeholder="Short caption heading">
+                    </label>
+                    <label>
+                        Caption Heading (Nepali, optional)
+                        <input type="text" id="crud-caption-ne" placeholder="छोटो क्याप्सन शीर्षक">
                     </label>
                 </div>
 
@@ -479,25 +489,45 @@
 
                 <div class="form-grid">
                     <label>
-                        Image Path / URL (optional)
-                        <input type="text" id="crud-image" placeholder="e.g., dhiraj1.png or https://...">
+                        Upload Image File (Cloudinary)
+                        <input type="file" id="crud-image-file" accept="image/*">
                     </label>
                     <label>
-                        External Link / URL (optional)
-                        <input type="text" id="crud-link" placeholder="https://...">
+                        Image Path / URL (optional)
+                        <input type="text" id="crud-image" placeholder="e.g., dhiraj1.png or https://...">
                     </label>
                 </div>
 
                 <div class="form-grid">
                     <label>
+                        Upload Video File (Cloudinary)
+                        <input type="file" id="crud-video-file" accept="video/*">
+                    </label>
+                    <label>
+                        Video URL (optional)
+                        <input type="text" id="crud-video" placeholder="https://res.cloudinary.com/.../video/upload/...">
+                    </label>
+                </div>
+
+                <div class="form-grid">
+                    <label>
+                        External Link / URL (optional)
+                        <input type="text" id="crud-link" placeholder="https://...">
+                    </label>
+                    <label>
                         Icon Class (for Projects, optional)
                         <input type="text" id="crud-icon" placeholder="e.g., fa-solid fa-gavel">
                     </label>
+                </div>
+
+                <div class="form-grid">
                     <label>
                         Impact / Extra Note (optional)
                         <input type="text" id="crud-sub-en" placeholder="English impact or note">
                     </label>
                 </div>
+
+                <p id="crud-status" class="form-status"></p>
 
                 <div class="modal-actions">
                     <button type="submit" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save</button>
@@ -520,6 +550,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=8"></script>
+    <script src="script.js?v=9"></script>
 </body>
 </html>
