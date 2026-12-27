@@ -1,5 +1,5 @@
 (function () {
-    const API_BASE = 'https://dhiraj-portfolio-api.onrender.com/api';
+    const API_BASE = 'https://dhirajbackend.onrender.com/api';
 
     // ----------------------------------------------------
     // 1. Language Switcher (Registered immediately)
@@ -31,10 +31,10 @@
         }
 
         document.querySelectorAll('[data-en], [data-ne]').forEach(el => {
-    if (el.id === 'lang-label') return;
-    const nextVal = el.getAttribute(currentLang === 'ne' ? 'data-ne' : 'data-en');
-    if (nextVal !== null) el.textContent = nextVal;
-});
+            if (el.id === 'lang-label') return;
+            const nextVal = el.getAttribute(currentLang === 'ne' ? 'data-ne' : 'data-en');
+            if (nextVal !== null) el.textContent = nextVal;
+        });
 
         const labelEl = document.getElementById('lang-label');
         if (labelEl) {
@@ -242,13 +242,13 @@
         let isAdmin = Boolean(sessionStorage.getItem('adminToken'));
 
         function escapeHTML(str = '') {
-    return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-}
+            return String(str)
+                .replace(/&/g, '&')
+                .replace(/</g, '<')
+                .replace(/>/g, '>')
+                .replace(/"/g, '"')
+                .replace(/'/g, ''');
+        }
 
         function extraActionsHTML(section, id) {
             if (!isAdmin) return '';
@@ -455,6 +455,8 @@
             document.getElementById('crud-desc-en').value = item.description_en || '';
             document.getElementById('crud-desc-ne').value = item.description_ne || '';
             document.getElementById('crud-image').value = item.imageUrl || '';
+            const fileInput = document.getElementById('crud-image-file');
+            if (fileInput) fileInput.value = '';
             document.getElementById('crud-link').value = item.link || '';
             document.getElementById('crud-icon').value = item.extra?.icon || '';
             document.getElementById('crud-sub-en').value = item.sub_en || '';
@@ -472,15 +474,38 @@
             crudForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const token = sessionStorage.getItem('adminToken');
+                if (!token) return;
+
                 const id = document.getElementById('crud-id').value;
                 const section = document.getElementById('crud-section').value;
+                const fileInput = document.getElementById('crud-image-file');
+                let imageUrl = document.getElementById('crud-image').value.trim();
+
+                if (fileInput && fileInput.files && fileInput.files[0]) {
+                    const formData = new FormData();
+                    formData.append('image', fileInput.files[0]);
+
+                    const uploadRes = await fetch(`${API_BASE}/upload`, {
+                        method: 'POST',
+                        headers: { Authorization: `Bearer ${token}` },
+                        body: formData
+                    });
+                    const uploadData = await uploadRes.json().catch(() => ({}));
+                    if (!uploadRes.ok || !uploadData.url) {
+                        alert(uploadData.message || 'Image upload failed.');
+                        return;
+                    }
+                    imageUrl = uploadData.url;
+                    document.getElementById('crud-image').value = imageUrl;
+                }
+
                 const payload = {
                     section,
                     title_en: document.getElementById('crud-title-en').value.trim(),
                     title_ne: document.getElementById('crud-title-ne').value.trim(),
                     description_en: document.getElementById('crud-desc-en').value.trim(),
                     description_ne: document.getElementById('crud-desc-ne').value.trim(),
-                    imageUrl: document.getElementById('crud-image').value.trim(),
+                    imageUrl,
                     link: document.getElementById('crud-link').value.trim(),
                     sub_en: document.getElementById('crud-sub-en').value.trim(),
                     extra: { icon: document.getElementById('crud-icon').value.trim() }
