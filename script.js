@@ -264,18 +264,31 @@
             `;
         }
 
+        function mediaHTML(item, title) {
+            const parts = [];
+            if (item.imageUrl) {
+                parts.push(`<img src="${escapeHTML(item.imageUrl)}" alt="${escapeHTML(title || '')}">`);
+            }
+            if (item.videoUrl) {
+                parts.push(`<video class="card-video" src="${escapeHTML(item.videoUrl)}" controls preload="metadata"></video>`);
+            }
+            return parts.join('');
+        }
+
         renderExtraItemsFn = () => {
             ['about', 'leadership', 'fellowships'].forEach(section => {
                 const el = document.getElementById(`${section}-extra`);
                 if (!el) return;
                 el.innerHTML = (extraStore[section] || []).map(item => {
                     const title = currentLang === 'ne' ? item.title_ne : item.title_en;
+                    const caption = currentLang === 'ne' ? item.caption_ne : item.caption_en;
                     const desc = currentLang === 'ne' ? item.description_ne : item.description_en;
                     return `
                         <div class="activity-card">
-                            ${item.imageUrl ? `<img src="${escapeHTML(item.imageUrl)}" alt="${escapeHTML(title)}">` : ''}
+                            ${mediaHTML(item, title)}
                             <div class="activity-content">
                                 <h4>${escapeHTML(title || '')}</h4>
+                                ${caption ? `<p class="card-caption-heading"><strong>${escapeHTML(caption)}</strong></p>` : ''}
                                 <p>${escapeHTML(desc || '')}</p>
                                 ${item.link ? `<a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" class="news-btn"><i class="fa-solid fa-link"></i> Link</a>` : ''}
                             </div>
@@ -289,13 +302,17 @@
             if (projEl) {
                 projEl.innerHTML = (extraStore.projects || []).map(item => {
                     const title = currentLang === 'ne' ? item.title_ne : item.title_en;
+                    const caption = currentLang === 'ne' ? item.caption_ne : item.caption_en;
                     const desc = currentLang === 'ne' ? item.description_ne : item.description_en;
                     const icon = item.extra?.icon || 'fa-solid fa-briefcase';
                     return `
                         <div class="dash-card">
+                            ${mediaHTML(item, title)}
                             <i class="${escapeHTML(icon)}"></i>
                             <h3>${escapeHTML(title || '')}</h3>
+                            ${caption ? `<p class="card-caption-heading"><strong>${escapeHTML(caption)}</strong></p>` : ''}
                             <p>${escapeHTML(desc || '')}</p>
+                            ${item.link ? `<a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" class="news-btn"><i class="fa-solid fa-link"></i> Link</a>` : ''}
                             ${extraActionsHTML('projects', item._id)}
                         </div>
                     `;
@@ -307,12 +324,16 @@
                 if (!el) return;
                 el.innerHTML = (extraStore[section] || []).map(item => {
                     const title = currentLang === 'ne' ? item.title_ne : item.title_en;
+                    const caption = currentLang === 'ne' ? item.caption_ne : item.caption_en;
                     const desc = currentLang === 'ne' ? item.description_ne : item.description_en;
                     return `
                         <div class="case-study-card">
+                            ${mediaHTML(item, title)}
                             <h3>${escapeHTML(title || '')}</h3>
+                            ${caption ? `<p class="card-caption-heading"><strong>${escapeHTML(caption)}</strong></p>` : ''}
                             <p>${escapeHTML(desc || '')}</p>
                             ${item.sub_en ? `<p><strong>Impact:</strong> ${escapeHTML(item.sub_en)}</p>` : ''}
+                            ${item.link ? `<a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" class="news-btn"><i class="fa-solid fa-link"></i> Link</a>` : ''}
                             ${extraActionsHTML(section, item._id)}
                         </div>
                     `;
@@ -426,6 +447,8 @@
             adminLogoutBtn.addEventListener('click', () => {
                 sessionStorage.removeItem('adminToken');
                 isAdmin = false;
+                if (messagesModal) messagesModal.style.display = 'none';
+                if (crudModal) crudModal.style.display = 'none';
                 updateAdminUI();
             });
         }
@@ -433,6 +456,22 @@
         // CRUD Modal Logic
         const crudModal = document.getElementById('crud-modal');
         const crudForm = document.getElementById('crud-form');
+        const crudStatus = document.getElementById('crud-status');
+
+        async function uploadMediaFile(file, fieldName, token) {
+            const formData = new FormData();
+            formData.append(fieldName, file);
+            const res = await fetch(`${API_BASE}/upload`, {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${token}` },
+                body: formData
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.url) {
+                throw new Error(data.message || `${fieldName} upload failed.`);
+            }
+            return data.url;
+        }
 
         document.querySelectorAll('.admin-add-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -440,6 +479,10 @@
                 document.getElementById('crud-id').value = '';
                 document.getElementById('crud-section').value = btn.getAttribute('data-section');
                 document.getElementById('crud-modal-title').textContent = `Add Item (${btn.getAttribute('data-section')})`;
+                if (crudStatus) {
+                    crudStatus.textContent = '';
+                    crudStatus.style.color = '';
+                }
                 crudModal.style.display = 'flex';
             });
         });
@@ -452,14 +495,23 @@
             document.getElementById('crud-modal-title').textContent = `Edit Item (${section})`;
             document.getElementById('crud-title-en').value = item.title_en || '';
             document.getElementById('crud-title-ne').value = item.title_ne || '';
+            document.getElementById('crud-caption-en').value = item.caption_en || '';
+            document.getElementById('crud-caption-ne').value = item.caption_ne || '';
             document.getElementById('crud-desc-en').value = item.description_en || '';
             document.getElementById('crud-desc-ne').value = item.description_ne || '';
             document.getElementById('crud-image').value = item.imageUrl || '';
-            const fileInput = document.getElementById('crud-image-file');
-            if (fileInput) fileInput.value = '';
+            document.getElementById('crud-video').value = item.videoUrl || '';
+            const imageFileInput = document.getElementById('crud-image-file');
+            const videoFileInput = document.getElementById('crud-video-file');
+            if (imageFileInput) imageFileInput.value = '';
+            if (videoFileInput) videoFileInput.value = '';
             document.getElementById('crud-link').value = item.link || '';
             document.getElementById('crud-icon').value = item.extra?.icon || '';
             document.getElementById('crud-sub-en').value = item.sub_en || '';
+            if (crudStatus) {
+                crudStatus.textContent = '';
+                crudStatus.style.color = '';
+            }
             crudModal.style.display = 'flex';
         };
 
@@ -478,48 +530,57 @@
 
                 const id = document.getElementById('crud-id').value;
                 const section = document.getElementById('crud-section').value;
-                const fileInput = document.getElementById('crud-image-file');
+                const imageFileInput = document.getElementById('crud-image-file');
+                const videoFileInput = document.getElementById('crud-video-file');
                 let imageUrl = document.getElementById('crud-image').value.trim();
+                let videoUrl = document.getElementById('crud-video').value.trim();
 
-                if (fileInput && fileInput.files && fileInput.files[0]) {
-                    const formData = new FormData();
-                    formData.append('image', fileInput.files[0]);
-
-                    const uploadRes = await fetch(`${API_BASE}/upload`, {
-                        method: 'POST',
-                        headers: { Authorization: `Bearer ${token}` },
-                        body: formData
-                    });
-                    const uploadData = await uploadRes.json().catch(() => ({}));
-                    if (!uploadRes.ok || !uploadData.url) {
-                        alert(uploadData.message || 'Image upload failed.');
-                        return;
+                try {
+                    if (imageFileInput && imageFileInput.files && imageFileInput.files[0]) {
+                        if (crudStatus) {
+                            crudStatus.style.color = '#0284c7';
+                            crudStatus.textContent = 'Uploading image to Cloudinary...';
+                        }
+                        imageUrl = await uploadMediaFile(imageFileInput.files[0], 'image', token);
+                        document.getElementById('crud-image').value = imageUrl;
                     }
-                    imageUrl = uploadData.url;
-                    document.getElementById('crud-image').value = imageUrl;
-                }
 
-                const payload = {
-                    section,
-                    title_en: document.getElementById('crud-title-en').value.trim(),
-                    title_ne: document.getElementById('crud-title-ne').value.trim(),
-                    description_en: document.getElementById('crud-desc-en').value.trim(),
-                    description_ne: document.getElementById('crud-desc-ne').value.trim(),
-                    imageUrl,
-                    link: document.getElementById('crud-link').value.trim(),
-                    sub_en: document.getElementById('crud-sub-en').value.trim(),
-                    extra: { icon: document.getElementById('crud-icon').value.trim() }
-                };
+                    if (videoFileInput && videoFileInput.files && videoFileInput.files[0]) {
+                        if (crudStatus) {
+                            crudStatus.style.color = '#0284c7';
+                            crudStatus.textContent = 'Uploading video to Cloudinary...';
+                        }
+                        videoUrl = await uploadMediaFile(videoFileInput.files[0], 'video', token);
+                        document.getElementById('crud-video').value = videoUrl;
+                    }
 
-                const url = id ? `${API_BASE}/items/${id}` : `${API_BASE}/items`;
-                const method = id ? 'PUT' : 'POST';
-                const res = await fetch(url, {
-                    method,
-                    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-                    body: JSON.stringify(payload)
-                });
-                if (res.ok) {
-                    const saved = await res.json();
+                    const payload = {
+                        section,
+                        title_en: document.getElementById('crud-title-en').value.trim(),
+                        title_ne: document.getElementById('crud-title-ne').value.trim(),
+                        caption_en: document.getElementById('crud-caption-en').value.trim(),
+                        caption_ne: document.getElementById('crud-caption-ne').value.trim(),
+                        description_en: document.getElementById('crud-desc-en').value.trim(),
+                        description_ne: document.getElementById('crud-desc-ne').value.trim(),
+                        imageUrl,
+                        videoUrl,
+                        link: document.getElementById('crud-link').value.trim(),
+                        sub_en: document.getElementById('crud-sub-en').value.trim(),
+                        extra: { icon: document.getElementById('crud-icon').value.trim() }
+                    };
+
+                    const url = id ? `${API_BASE}/items/${id}` : `${API_BASE}/items`;
+                    const method = id ? 'PUT' : 'POST';
+                    const res = await fetch(url, {
+                        method,
+                        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+                        body: JSON.stringify(payload)
+                    });
+                    const saved = await res.json().catch(() => ({}));
+                    if (!res.ok) {
+                        throw new Error(saved.message || 'Failed to save item.');
+                    }
+
                     if (id) {
                         const idx = extraStore[section].findIndex(x => x._id === id);
                         if (idx !== -1) extraStore[section][idx] = saved;
@@ -528,6 +589,11 @@
                     }
                     crudModal.style.display = 'none';
                     renderExtraItemsFn();
+                } catch (err) {
+                    if (crudStatus) {
+                        crudStatus.style.color = '#dc2626';
+                        crudStatus.textContent = err.message || 'Upload or save failed.';
+                    }
                 }
             });
         }
