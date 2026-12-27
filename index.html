@@ -4,10 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dhiraj Pariyar - Portfolio & Dashboard</title>
-    <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- External CSS link -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -31,18 +29,19 @@
     <nav class="navbar">
         <div class="nav-brand">Dhiraj Pariyar</div>
         <ul class="nav-links">
-            <li><a href="#home" class="active"><i class="fa-solid fa-house"></i> <span data-en="Home" data-ne="गृहपृष्ठ">Home</span></a></li>
-            <li><a href="#about"><i class="fa-solid fa-user"></i> <span data-en="About" data-ne="मेरो बारेमा">About</span></a></li>
-            <li><a href="#projects"><i class="fa-solid fa-briefcase"></i> <span data-en="Project" data-ne="परियोजनाहरू">Project</span></a></li>
-            <li><a href="#casestudy"><i class="fa-solid fa-scale-balanced"></i> <span data-en="Case study" data-ne="केस अध्ययन">Case study</span></a></li>
-            <li><a href="#contact"><i class="fa-solid fa-envelope"></i> <span data-en="Contact" data-ne="सम्पर्क">Contact</span></a></li>
+            <li><a href="#home" data-section="home" class="active"><i class="fa-solid fa-house"></i> <span data-en="Home" data-ne="गृहपृष्ठ">Home</span></a></li>
+            <li><a href="#about" data-section="about"><i class="fa-solid fa-user"></i> <span data-en="About" data-ne="मेरो बारेमा">About</span></a></li>
+            <li><a href="#projects" data-section="projects"><i class="fa-solid fa-briefcase"></i> <span data-en="Project" data-ne="परियोजनाहरू">Project</span></a></li>
+            <li><a href="#casestudy" data-section="casestudy"><i class="fa-solid fa-scale-balanced"></i> <span data-en="Case study" data-ne="केस अध्ययन">Case study</span></a></li>
+            <li><a href="#contact" data-section="contact"><i class="fa-solid fa-envelope"></i> <span data-en="Contact" data-ne="सम्पर्क">Contact</span></a></li>
         </ul>
 
         <!-- Language Switcher Button -->
+       <!-- Language Switcher Button -->
         <div class="lang-switch-container">
             <button id="lang-toggle-btn" class="lang-btn" type="button">
-                <i class="fa-solid fa-globe"></i> <span id="lang-label">नेपाली</span>
-            </button>
+    <i class="fa-solid fa-globe"></i> <span id="lang-label">नेपाली</span>
+</button>
         </div>
 
         <div class="hamburger">
@@ -50,15 +49,9 @@
         </div>
     </nav>
 
-    <!-- Header Banner -->
-    <header id="home">
-        <h1 data-en="Dhiraj Pariyar" data-ne="धिरज परियार">Dhiraj Pariyar</h1>
-        <p data-en="BA.LLB Student & Youth Leader" data-ne="बी.ए.एल.एल.बी. विद्यार्थी तथा युवा नेता">BA.LLB Student & Youth Leader</p>
-    </header>
-
     <div class="container">
         <!-- Home / Profile Section -->
-        <section id="profile-section" class="content-section">
+        <section id="home" class="content-section">
             <div class="section-header-row">
                 <span class="admin-spacer"></span>
                 <button class="admin-add-btn" data-section="home" type="button" style="display: none;">
@@ -111,7 +104,6 @@
 
         <!-- About Section -->
         <section id="about" class="content-section">
-            <!-- 1. About Me & Extra-Curricular Activities -->
             <div class="section-header-row">
                 <h2 class="section-title" data-en="About Me & Extra-Curricular Activities" data-ne="मेरो बारेमा तथा अतिरिक्त क्रियाकलापहरु">About Me & Extra-Curricular Activities</h2>
                 <button class="admin-add-btn" data-section="about" type="button" style="display: none;">
@@ -123,7 +115,11 @@
                     <img src="dhiraj14.png" alt="विद्यार्थी राजनीतिमा दलहरूको छायाँ - Samadhan News Article">
                     <div class="activity-content">
                         <h4 data-en="Published Opinion Article" data-ne="प्रकाशित विचार लेख">Published Opinion Article</h4>
-                        <p><strong data-en=""विद्यार्थी राजनीतिमा दलहरूको छायाँ"" data-ne=""विद्यार्थी राजनीतिमा दलहरूको छायाँ"">"विद्यार्थी राजनीतिमा दलहरूको छायाँ"</strong> — <span data-en="An insightful opinion article authored by Dhiraj Pariyar on Samadhan News analyzing the state and influence of political parties in student politics." data-ne="विद्यार्थी राजनीतिमा राजनीतिक दलहरूको प्रभाव र अवस्थाको विश्लेषण गर्दै समाधान न्युजमा धिरज परियारद्वारा लिखित विचार लेख।">An insightful opinion article authored by Dhiraj Pariyar on Samadhan News analyzing the state and influence of political parties in student politics.</span></p>
+                        <p>
+                            <strong data-en="विद्यार्थी राजनीतिमा दलहरूको छायाँ" data-ne=""विद्यार्थी राजनीतिमा दलहरूको छायाँ"">"विद्यार्थी राजनीतिमा दलहरूको छायाँ"</strong>
+                            —
+                            <span data-en="An insightful opinion article authored by Dhiraj Pariyar on Samadhan News analyzing the state and influence of political parties in student politics." data-ne="विद्यार्थी राजनीतिमा राजनीतिक दलहरूको प्रभाव र अवस्थाको विश्लेषण गर्दै समाधान न्युजमा धिरज परियारद्वारा लिखित विचार लेख।">An insightful opinion article authored by Dhiraj Pariyar on Samadhan News analyzing the state and influence of political parties in student politics.</span>
+                        </p>
                         <a href="https://www.samadhannews.com/2025/03/16/110688/?fbclid=IwZnRzaAU2ueJleHRuA2FlbQIxMQBwZG9mBWZkaWQWUQBzntCa3SlfG7Dl_8cnyFmLF4cCIXNydGMGYXBwX2lkCjY2Mjg1NjgzNzkAAR7z8ibyBH7BX6m-q8seK5pBY7W5ukudB8fBOKTftQ4RAk0xKNZl7zxAeAqF-g_aem_FWNU2vrxpy_sIA5p5oUWZg" target="_blank" rel="noopener noreferrer" class="news-btn">
                             <i class="fa-solid fa-newspaper"></i> <span data-en="Read Full Article" data-ne="पूरा लेख पढ्नुहोस्">Read Full Article</span>
                         </a>
@@ -134,7 +130,11 @@
                     <img src="dhiraj1.png" alt="Secretary - Gandaki Yuwa Parishad">
                     <div class="activity-content">
                         <h4 data-en="Modal Youth Parliament" data-ne="नामुना युवा सभा">Modal Youth Parliament</h4>
-                        <p><strong data-en="Modal Youth Parliament" data-ne="नामुना युवा सभा">Modal Youth Parliament</strong> — <span data-en="Actively leading youth initiative programs, policy dialogues, and youth empowerment events across Gandaki Pradesh." data-ne="गण्डकी प्रदेशभर युवा नेतृत्व कार्यक्रम, नीतिगत संवाद र युवा सशक्तीकरणका कार्यक्रमहरू सञ्चालन गर्दै।">Actively leading youth initiative programs, policy dialogues, and youth empowerment events across Gandaki Pradesh.</span></p>
+                        <p>
+                            <strong data-en="Modal Youth Parliament" data-ne="नामुना युवा सभा">Modal Youth Parliament</strong>
+                            —
+                            <span data-en="Actively leading youth initiative programs, policy dialogues, and youth empowerment events across Gandaki Pradesh." data-ne="गण्डकी प्रदेशभर युवा नेतृत्व कार्यक्रम, नीतिगत संवाद र युवा सशक्तीकरणका कार्यक्रमहरू सञ्चालन गर्दै।">Actively leading youth initiative programs, policy dialogues, and youth empowerment events across Gandaki Pradesh.</span>
+                        </p>
                     </div>
                 </div>
 
@@ -159,7 +159,12 @@
                         <img src="dhiraj6.jpg" alt="Guest Speaker - College Fest 2024">
                         <div class="activity-content">
                             <h4 data-en="Guest Speaker" data-ne="अतिथि वक्ता">Guest Speaker</h4>
-                            <p><span data-en="Invited Guest Speaker at Roshani English Boarding Secondary School's College Fest 2024 on key awareness topics:" data-ne="रोशनी इंग्लिस बोर्डिङ सेकेन्डरी स्कूलको कलेज फेस्ट २०२४ मा सचेतनामूलक विषयहरूमा अतिथिका रूपमा वक्तव्य:">Invited Guest Speaker at Roshani English Boarding Secondary School's College Fest 2024 on key awareness topics:</span> <strong data-en="Cyber Law" data-ne="साइबर कानुन">Cyber Law</strong> <span data-en="and" data-ne="तथा">and</span> <strong data-en="Drug Abuse" data-ne="लागुऔषध दुर्व्यसन">Drug Abuse</strong>.</p>
+                            <p>
+                                <span data-en="Invited Guest Speaker at Roshani English Boarding Secondary School's College Fest 2024 on key awareness topics:" data-ne="रोशनी इंग्लिस बोर्डिङ सेकेन्डरी स्कूलको कलेज फेस्ट २०२४ मा सचेतनामूलक विषयहरूमा अतिथिका रूपमा वक्तव्य:">Invited Guest Speaker at Roshani English Boarding Secondary School's College Fest 2024 on key awareness topics:</span>
+                                <strong data-en="Cyber Law" data-ne="साइबर कानुन">Cyber Law</strong>
+                                <span data-en="and" data-ne="तथा">and</span>
+                                <strong data-en="Drug Abuse" data-ne="लागुऔषध दुर्व्यसन">Drug Abuse</strong>.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -171,7 +176,6 @@
                 </button>
             </div>
 
-            <!-- 2. Key Leadership Roles -->
             <div class="section-header-row">
                 <h2 class="section-title" data-en="Key Leadership Roles" data-ne="प्रमुख नेतृत्व भूमिकाहरू">Key Leadership Roles</h2>
                 <button class="admin-add-btn" data-section="leadership" type="button" style="display: none;">
@@ -183,7 +187,7 @@
                     <img src="dhiraj7.jpg" alt="General Secretary - Youth Initiative Gandaki Province">
                     <div class="activity-content">
                         <h4 data-en="General Secretary" data-ne="महासचिव">General Secretary</h4>
-                        <p data-en="Youth Initiative, Gandaki Province Team (2025–2026)" data-ne="युथ इनिसिएटिभ, गण्डकी प्रदेश टोली (२०२५–२०२०)">Youth Initiative, Gandaki Province Team (2025–2026)</p>
+                        <p data-en="Youth Initiative, Gandaki Province Team (2025–2026)" data-ne="युथ इनिसिएटिभ, गण्डकी प्रदेश टोली (२०२५–२०२६)">Youth Initiative, Gandaki Province Team (2025–2026)</p>
                     </div>
                 </div>
 
@@ -220,7 +224,6 @@
                 </button>
             </div>
 
-            <!-- 3. Fellowships & Activism -->
             <div class="section-header-row">
                 <h2 class="section-title" data-en="Fellowships & Activism" data-ne="फेलोसिप तथा सामाजिक सक्रियता">Fellowships & Activism</h2>
                 <button class="admin-add-btn" data-section="fellowships" type="button" style="display: none;">
@@ -240,7 +243,11 @@
                     <img src="dhiraj11.jpg" alt="Program Coordinator - Project Repurpose">
                     <div class="activity-content">
                         <h4 data-en="Youth Activist & Program Coordinator" data-ne="युवा अभियन्ता तथा कार्यक्रम संयोजक">Youth Activist & Program Coordinator</h4>
-                        <p><span data-en="Program Coordinator for" data-ne="कार्यक्रम संयोजक -">Program Coordinator for</span> <strong data-en="Project Repurpose" data-ne="प्रोजेक्ट रिपर्पज">Project Repurpose</strong> <span data-en="under Youth Activism Nepal / Saral Nepal." data-ne="(युथ एक्टिभिजम नेपाल / सरल नेपाल)।">under Youth Activism Nepal / Saral Nepal.</span></p>
+                        <p>
+                            <span data-en="Program Coordinator for" data-ne="कार्यक्रम संयोजक -">Program Coordinator for</span>
+                            <strong data-en="Project Repurpose" data-ne="प्रोजेक्ट रिपर्पज">Project Repurpose</strong>
+                            <span data-en="under Youth Activism Nepal / Saral Nepal." data-ne="(युथ एक्टिभिजम नेपाल / सरल नेपाल)।">under Youth Activism Nepal / Saral Nepal.</span>
+                        </p>
                     </div>
                 </div>
 
@@ -265,7 +272,7 @@
                         <img src="dhiraj13.jpg" alt="Pokhara Metropolitan City Youth Delegation">
                         <div class="activity-content">
                             <h4 data-en="Youth Activist & Engagement" data-ne="युवा अभियन्ता तथा सहभागिता">Youth Activist & Engagement</h4>
-                            <p data-ne="५ वर्षे रणनीतिक योजना मस्यौदा समिति (२०७९–२०८४),नगर युवा परिषद्, पोखरा महानगरपालिकाको " data-en="5-Year Strategic Plan Drafting Committee (2079–2084 BS / 2022–2027 AD), Nagar Yuwa Parishad, Pokhara Metropolitan City" class="text-gray-800 font-medium">
+                            <p data-en="5-Year Strategic Plan Drafting Committee (2079–2084 BS / 2022–2027 AD), Nagar Yuwa Parishad, Pokhara Metropolitan City" data-ne="५ वर्षे रणनीतिक योजना मस्यौदा समिति (२०७९–२०८४), नगर युवा परिषद्, पोखरा महानगरपालिकाको सम्मान पत्र।">
                                 Certificate of Appreciation from the Mayor of Pokhara Metropolitan City presented to the 5-Year Strategic Plan Drafting Committee (2079–2084 BS / 2022–2027 AD), Nagar Yuwa Parishad, Pokhara Metropolitan City
                             </p>
                             <a href="https://onlinekendra.com/political/2024/09/19/169704?fbclid=IwY2xjawU2ukxleHRuA2FlbQIxMQBwZG9mBWJyaWQRMTBBWFpQRWpxRDRTbHI2S3RzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEeinzfKFNE4Vs-Nk6pG4YBbXk3k-_t3bhtWCJaObr7eUU_RfyNqrCL4xzOpv4_aem_sCHA--qKr4cnp-h2bro3HQ" target="_blank" rel="noopener noreferrer" class="news-btn">
@@ -345,7 +352,8 @@
             </div>
             <div id="casestudy-extra"></div>
         </section>
-<!-- Contact Section -->
+
+        <!-- Contact Section -->
         <section id="contact" class="content-section">
             <div class="section-header-row">
                 <h2 class="section-title" data-en="Get in Touch" data-ne="सम्पर्क गर्नुहोस्">Get in Touch</h2>
@@ -413,7 +421,7 @@
 
     <footer>
         <p>
-            <span data-en="© 2026 Dhiraj Pariyar. All Rights Reserved." data-ne="©२०२६ धिरज परियार । सर्वाधिकार सुरक्षित ।">
+            <span data-en="© 2026 Dhiraj Pariyar. All Rights Reserved." data-ne="© २०२६ धिरज परियार । सर्वाधिकार सुरक्षित ।">
                 © 2026 Dhiraj Pariyar. All Rights Reserved.
             </span>
             <button id="hidden-admin-trigger" type="button" title="Admin Login" aria-label="Admin Access"
@@ -512,6 +520,6 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=8"></script>
 </body>
 </html>
