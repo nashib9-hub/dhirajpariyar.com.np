@@ -544,3 +544,15 @@ footer {
         padding: 1.5rem;
     }
 }
+.card-video {
+    width: 100%;
+    max-height: 240px;
+    display: block;
+    background: #09172e;
+}
+
+.card-caption-heading {
+    color: var(--primary);
+    font-size: 0.92rem;
+    margin-bottom: 0.35rem;
+}
