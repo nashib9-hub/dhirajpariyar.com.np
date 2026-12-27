@@ -241,7 +241,7 @@
 
         let isAdmin = Boolean(sessionStorage.getItem('adminToken'));
 
-      function escapeHTML(str = '') {
+function escapeHTML(str = '') {
     return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
