@@ -1,5 +1,5 @@
 (function () {
-    const API_BASE = 'https://your-render-app.onrender.com/api';
+    const API_BASE = 'https://dhiraj-portfolio-api.onrender.com/api';
 
     // ----------------------------------------------------
     // 1. Language Switcher (Registered immediately)
