@@ -16,6 +16,9 @@
             <span id="admin-toolbar-label">Admin Mode Active</span>
         </div>
         <div class="admin-toolbar-actions">
+            <button id="admin-restore-hidden-btn" class="btn-secondary" type="button" style="display: none;">
+                <i class="fa-solid fa-rotate-left"></i> Restore Hidden (<span id="hidden-cards-count">0</span>)
+            </button>
             <button id="admin-messages-btn" class="admin-messages-btn" type="button">
                 <i class="fa-solid fa-inbox"></i> Messages <span id="unread-badge" class="badge">0</span>
             </button>
@@ -53,47 +56,52 @@
         <section id="home" class="content-section">
             <div class="section-header-row">
                 <span class="admin-spacer"></span>
-                <button class="admin-add-btn" data-section="home" type="button" style="display: none;">
-                    <i class="fa-solid fa-plus"></i> Add Home Note
-                </button>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button id="admin-edit-profile-btn" class="btn-edit" type="button" style="display: none;">
+                        <i class="fa-solid fa-user-pen"></i> Edit Profile
+                    </button>
+                    <button class="admin-add-btn" data-section="home" type="button" style="display: none;">
+                        <i class="fa-solid fa-plus"></i> Add Home Note
+                    </button>
+                </div>
             </div>
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="dhiraj.jpg" alt="Dhiraj Pariyar Profile Photo">
+                    <img id="profile-photo" src="dhiraj.jpg" alt="Dhiraj Pariyar Profile Photo">
                 </div>
                 <div class="profile-info">
-                    <h1 data-en="Dhiraj Pariyar" data-ne="धिरज परियार">Dhiraj Pariyar</h1>
-                    <h3 data-en="Legal Scholar & Youth Advocate" data-ne="कानुनी अध्येता तथा युवा अभियन्ता">Legal Scholar & Youth Advocate</h3>
-                    <ul class="info-list">
-                        <li>
+                    <h1 id="profile-name" data-en="Dhiraj Pariyar" data-ne="धिरज परियार">Dhiraj Pariyar</h1>
+                    <h3 id="profile-role" data-en="Legal Scholar & Youth Advocate" data-ne="कानुनी अध्येता तथा युवा अभियन्ता">Legal Scholar & Youth Advocate</h3>
+                    <ul id="profile-info-list" class="info-list">
+                        <li data-profile-key="education">
                             <i class="fa-solid fa-graduation-cap"></i>
                             <strong data-en="Education:" data-ne="शिक्षा:">Education:</strong>
-                            <span data-en="BA.LLB, Gandaki University" data-ne="बी.ए.एल.एल.बी., गण्डकी विश्वविद्यालय">BA.LLB, Gandaki University</span>
+                            <span id="profile-education" data-en="BA.LLB, Gandaki University" data-ne="बी.ए.एल.एल.बी., गण्डकी विश्वविद्यालय">BA.LLB, Gandaki University</span>
                         </li>
-                        <li>
+                        <li data-profile-key="plus2">
                             <i class="fa-solid fa-school"></i>
                             <strong data-en="+2 NEB (Law):" data-ne="+२ एनइबी (कानुन):">+2 NEB (Law):</strong>
-                            <span data-en="Karunanidhi Education Foundation" data-ne="करुणानिधि एजुकेसन फाउन्डेसन">Karunanidhi Education Foundation</span>
+                            <span id="profile-plus2" data-en="Karunanidhi Education Foundation" data-ne="करुणानिधि एजुकेसन फाउन्डेसन">Karunanidhi Education Foundation</span>
                         </li>
-                        <li>
+                        <li data-profile-key="see">
                             <i class="fa-solid fa-school-flag"></i>
                             <strong data-en="SEE:" data-ne="एस.इ.इ.:">SEE:</strong>
-                            <span data-en="Janata Secondary School" data-ne="जनता माध्यमिक विद्यालय">Janata Secondary School</span>
+                            <span id="profile-see" data-en="Janata Secondary School" data-ne="जनता माध्यमिक विद्यालय">Janata Secondary School</span>
                         </li>
-                        <li>
+                        <li data-profile-key="hometown">
                             <i class="fa-solid fa-house-chimney"></i>
                             <strong data-en="Home Town:" data-ne="स्थायी ठेगाना:">Home Town:</strong>
-                            <span data-en="Putalibazar 5, Syangja, Gandaki Pradesh" data-ne="पुतलीबजार ५, स्याङ्जा, गण्डकी प्रदेश">Putalibazar 5, Syangja, Gandaki Pradesh</span>
+                            <span id="profile-hometown" data-en="Putalibazar 5, Syangja, Gandaki Pradesh" data-ne="पुतलीबजार ५, स्याङ्जा, गण्डकी प्रदेश">Putalibazar 5, Syangja, Gandaki Pradesh</span>
                         </li>
-                        <li>
+                        <li data-profile-key="address">
                             <i class="fa-solid fa-location-dot"></i>
                             <strong data-en="Temporary Address:" data-ne="अस्थायी ठेगाना:">Temporary Address:</strong>
-                            <span data-en="Pokhara, Kaski, Gandaki Pradesh" data-ne="पोखरा, कास्की, गण्डकी प्रदेश">Pokhara, Kaski, Gandaki Pradesh</span>
+                            <span id="profile-address" data-en="Pokhara, Kaski, Gandaki Pradesh" data-ne="पोखरा, कास्की, गण्डकी प्रदेश">Pokhara, Kaski, Gandaki Pradesh</span>
                         </li>
-                        <li>
+                        <li data-profile-key="contact">
                             <i class="fa-solid fa-phone"></i>
                             <strong data-en="Contact:" data-ne="सम्पर्क:">Contact:</strong>
-                            <span data-en="+977-9766598159" data-ne="+९७७-९७६६५९८१५९">+977-9766598159</span>
+                            <span id="profile-contact" data-en="+977-9766598159" data-ne="+९७७-९७६६५९८१५९">+977-9766598159</span>
                         </li>
                     </ul>
                 </div>
@@ -110,7 +118,7 @@
                 </button>
             </div>
             <div class="activities-grid" style="margin-bottom: 1rem;">
-                <div class="activity-card">
+                <div class="activity-card" data-static-key="about-article">
                     <img src="dhiraj14.png" alt="विद्यार्थी राजनीतिमा दलहरूको छायाँ - Samadhan News Article">
                     <div class="activity-content">
                         <h4 data-en="Published Opinion Article" data-ne="प्रकाशित विचार लेख">Published Opinion Article</h4>
@@ -125,7 +133,7 @@
                     </div>
                 </div>
 
-                <div class="activity-card">
+                <div class="activity-card" data-static-key="about-myp">
                     <img src="dhiraj1.png" alt="Secretary - Gandaki Yuwa Parishad">
                     <div class="activity-content">
                         <h4 data-en="Modal Youth Parliament" data-ne="नामुना युवा सभा">Modal Youth Parliament</h4>
@@ -137,7 +145,7 @@
                     </div>
                 </div>
 
-                <div class="activity-card">
+                <div class="activity-card" data-static-key="about-honor">
                     <img src="dhiraj9.jpg" alt="Receiving Honor from Mayor Pokhara Metropolitan City">
                     <div class="activity-content">
                         <h4 data-en="Youth Activist" data-ne="युवा अभियन्ता">Youth Activist</h4>
@@ -146,7 +154,7 @@
                 </div>
 
                 <div id="more-about" style="display: none;">
-                    <div class="activity-card">
+                    <div class="activity-card" data-static-key="about-vp">
                         <img src="dhiraj4.jpg" alt="Vice President - Leadership Forum Pokhara">
                         <div class="activity-content">
                             <h4 data-en="Vice President" data-ne="उपाध्यक्ष">Vice President</h4>
@@ -154,7 +162,7 @@
                         </div>
                     </div>
 
-                    <div class="activity-card">
+                    <div class="activity-card" data-static-key="about-speaker">
                         <img src="dhiraj6.jpg" alt="Guest Speaker - College Fest 2024">
                         <div class="activity-content">
                             <h4 data-en="Guest Speaker" data-ne="अतिथि वक्ता">Guest Speaker</h4>
@@ -182,7 +190,7 @@
                 </button>
             </div>
             <div class="dashboard-grid" style="margin-bottom: 1rem;">
-                <div class="activity-card">
+                <div class="activity-card" data-static-key="leadership-gs">
                     <img src="dhiraj7.jpg" alt="General Secretary - Youth Initiative Gandaki Province">
                     <div class="activity-content">
                         <h4 data-en="General Secretary" data-ne="महासचिव">General Secretary</h4>
@@ -190,7 +198,7 @@
                     </div>
                 </div>
 
-                <div class="activity-card">
+                <div class="activity-card" data-static-key="leadership-nyp">
                     <img src="dhiraj5.jpg" alt="National Youth Parliament Representative">
                     <div class="activity-content">
                         <h4 data-en="National Youth Parliament Representative" data-ne="राष्ट्रिय युवा संसद प्रतिनिधि">National Youth Parliament Representative</h4>
@@ -198,7 +206,7 @@
                     </div>
                 </div>
 
-                <div class="activity-card">
+                <div class="activity-card" data-static-key="leadership-sec">
                     <img src="dhiraj8.jpg" alt="Secretary - Paribartansil Youth Club">
                     <div class="activity-content">
                         <h4 data-en="Secretary" data-ne="सचिव">Secretary</h4>
@@ -207,7 +215,7 @@
                 </div>
 
                 <div id="more-leadership" style="display: none;">
-                    <div class="activity-card">
+                    <div class="activity-card" data-static-key="leadership-nagar">
                         <img src="dhiraj3.jpg" alt="Nagar Yuwa Parishad Pokhara">
                         <div class="activity-content">
                             <h4 data-en="Committee Member & Facilitator" data-ne="समिति सदस्य तथा सहजीकर्ता">Committee Member & Facilitator</h4>
@@ -230,7 +238,7 @@
                 </button>
             </div>
             <div class="dashboard-grid" style="margin-bottom: 1rem;">
-                <div class="activity-card">
+                <div class="activity-card" data-static-key="fellowship-alab">
                     <img src="dhiraj2.jpg" alt="Accountability Lab Nepal Fellowship">
                     <div class="activity-content">
                         <h4 data-en="Fellow" data-ne="साथी">Fellow</h4>
@@ -238,7 +246,7 @@
                     </div>
                 </div>
 
-                <div class="activity-card">
+                <div class="activity-card" data-static-key="fellowship-coord">
                     <img src="dhiraj11.jpg" alt="Program Coordinator - Project Repurpose">
                     <div class="activity-content">
                         <h4 data-en="Youth Activist & Program Coordinator" data-ne="युवा अभियन्ता तथा कार्यक्रम संयोजक">Youth Activist & Program Coordinator</h4>
@@ -250,7 +258,7 @@
                     </div>
                 </div>
 
-                <div class="activity-card">
+                <div class="activity-card" data-static-key="fellowship-waste">
                     <img src="dhiraj10.jpg" alt="Project Repurpose Workshop Group Photo">
                     <div class="activity-content">
                         <h4 data-en="Project Repurpose - Waste to Wealth" data-ne="प्रोजेक्ट रिपर्पज - फोहरबाट मोहर">Project Repurpose - Waste to Wealth</h4>
@@ -259,7 +267,7 @@
                 </div>
 
                 <div id="more-fellowships" style="display: none;">
-                    <div class="activity-card">
+                    <div class="activity-card" data-static-key="fellowship-cert">
                         <img src="dhiraj12.jpg" alt="Receiving Certificate of Appreciation from Mayor">
                         <div class="activity-content">
                             <h4 data-en="Certificate of Appreciation - Pokhara Metropolitan City" data-ne="सम्मान पत्र - पोखरा महानगरपालिका">Certificate of Appreciation - Pokhara Metropolitan City</h4>
@@ -267,7 +275,7 @@
                         </div>
                     </div>
 
-                    <div class="activity-card">
+                    <div class="activity-card" data-static-key="fellowship-delegation">
                         <img src="dhiraj13.jpg" alt="Pokhara Metropolitan City Youth Delegation">
                         <div class="activity-content">
                             <h4 data-en="Youth Activist & Engagement" data-ne="युवा अभियन्ता तथा सहभागिता">Youth Activist & Engagement</h4>
@@ -280,7 +288,7 @@
                         </div>
                     </div>
 
-                    <div class="activity-card">
+                    <div class="activity-card" data-static-key="fellowship-mlp">
                         <img src="dhiraj15.jpg" alt="Model Leadership Parliament Workshop Group Photo">
                         <div class="activity-content">
                             <h4 data-en="Model Leadership Parliament Workshop Edition 3.0 "Mini Version"" data-ne="मोडल लिडरसिप पार्लियामेन्ट वर्कशप संस्करण ३.० "मिनी भर्सन"">Model Leadership Parliament Workshop Edition 3.0 "Mini Version"</h4>
@@ -288,7 +296,7 @@
                         </div>
                     </div>
 
-                    <div class="activity-card">
+                    <div class="activity-card" data-static-key="fellowship-econ">
                         <img src="dhiraj17.jpg" alt="Seminar I: Empirical Economics Group Photo">
                         <div class="activity-content">
                             <h4 data-en="Leadership Forum Pokhara - Seminar I: Empirical Economics" data-ne="लीडरसिप फोरम पोखरा - सेमिनार १: आनुभविक अर्थशास्त्र">Leadership Forum Pokhara - Seminar I: Empirical Economics</h4>
@@ -296,7 +304,7 @@
                         </div>
                     </div>
 
-                    <div class="activity-card">
+                    <div class="activity-card" data-static-key="fellowship-diplo">
                         <img src="dhiraj18.jpg" alt="Seminar II: Demystifying Diplomacy Group Photo">
                         <div class="activity-content">
                             <h4 data-en="Leadership Forum Pokhara - Seminar II: Demystifying Diplomacy" data-ne="लीडरसिप फोरम पोखरा - सेमिनार २: कूटनीतिलाई सहज रूपमा बुझ्नु">Leadership Forum Pokhara - Seminar II: Demystifying Diplomacy</h4>
@@ -322,12 +330,12 @@
                 </button>
             </div>
             <div class="dashboard-grid">
-                <div class="dash-card">
+                <div class="dash-card" data-static-key="project-advocacy">
                     <i class="fa-solid fa-users-rectangle"></i>
                     <h3 data-en="Youth Policy Advocacy" data-ne="युवा नीति वकालत">Youth Policy Advocacy</h3>
                     <p data-en="Spearheading frameworks and policy discussions focusing on youth rights and development within Gandaki Province." data-ne="गण्डकी प्रदेशभित्र युवा अधिकार र विकासमा केन्द्रित नीतिगत छलफल र खाका तयार गर्न नेतृत्वदायी भूमिका।">Spearheading frameworks and policy discussions focusing on youth rights and development within Gandaki Province.</p>
                 </div>
-                <div class="dash-card">
+                <div class="dash-card" data-static-key="project-legal">
                     <i class="fa-solid fa-gavel"></i>
                     <h3 data-en="Legal Awareness Camps" data-ne="कानुनी सचेतना शिविर">Legal Awareness Camps</h3>
                     <p data-en="Organizing community legal literacy programs to educate citizens on fundamental rights and statutory laws." data-ne="नागरिकहरूलाई मौलिक अधिकार र कानुनसम्बन्धी जानकारी गराउन समुदायस्तरमा कानुनी साक्षरता कार्यक्रम सञ्चालन।">Organizing community legal literacy programs to educate citizens on fundamental rights and statutory laws.</p>
@@ -344,7 +352,7 @@
                     <i class="fa-solid fa-plus"></i> Add Case Study
                 </button>
             </div>
-            <div class="case-study-card">
+            <div class="case-study-card" data-static-key="casestudy-gandaki">
                 <h3 data-en="Gandaki Youth Empowerment Model" data-ne="गण्डकी युवा सशक्तीकरण मोडल">Gandaki Youth Empowerment Model</h3>
                 <p><strong data-en="Overview:" data-ne="अवलोकन:">Overview:</strong> <span data-en="A strategic blueprint developed under Gandaki Yuwa Parishad to enhance youth participation in local governance and policy-making." data-ne="स्थानीय सरकार र नीति निर्माणमा युवा सहभागिता वृद्धि गर्न गण्डकी युवा परिषदअन्तर्गत तयार पारिएको रणनीतिक योजना।">A strategic blueprint developed under Gandaki Yuwa Parishad to enhance youth participation in local governance and policy-making.</span></p>
                 <p><strong data-en="Impact:" data-ne="प्रभाव:">Impact:</strong> <span data-en="Successfully engaged hundreds of youths through workshops, debates, and leadership bootcamps across multiple districts." data-ne="विभिन्न जिल्लाहरूमा कार्यशाला, वादविवाद र नेतृत्व तालिममार्फत सयौँ युवाहरूलाई सफलतापूर्वक आबद्ध गराएको।">Successfully engaged hundreds of youths through workshops, debates, and leadership bootcamps across multiple districts.</span></p>
@@ -363,14 +371,14 @@
             <div class="contact-card">
                 <p>
                     <i class="fa-solid fa-phone"></i>
-                    <span data-en="+977-9766598159" data-ne="+९७७-९७६६५९८१५९">+977-9766598159</span>
+                    <span id="contact-phone" data-en="+977-9766598159" data-ne="+९७७-९७६६५९८१५९">+977-9766598159</span>
                 </p>
                 <p>
                     <i class="fa-solid fa-location-dot"></i>
-                    <span data-en="Pokhara, Kaski, Gandaki Pradesh" data-ne="पोखरा, कास्की, गण्डकी प्रदेश">Pokhara, Kaski, Gandaki Pradesh</span>
+                    <span id="contact-address" data-en="Pokhara, Kaski, Gandaki Pradesh" data-ne="पोखरा, कास्की, गण्डकी प्रदेश">Pokhara, Kaski, Gandaki Pradesh</span>
                 </p>
                 <p>
-                    <i class="fa-solid fa-envelope"></i> dhiraj.pariyar@gmail.com
+                    <i class="fa-solid fa-envelope"></i> <span id="contact-email">dhiraj.pariyar@gmail.com</span>
                 </p>
 
                 <div class="social-links" style="margin-top: 1.25rem; display: flex; gap: 1rem; align-items: center;">
@@ -446,6 +454,50 @@
         </div>
     </div>
 
+    <!-- Admin Profile Individual Fields Modal -->
+    <div id="profile-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-box modal-lg">
+            <div class="modal-header-row">
+                <h3><i class="fa-solid fa-user-pen"></i> Manage Profile & Info (EN / NE)</h3>
+                <button type="button" id="profile-modal-close" class="btn-secondary">Close</button>
+            </div>
+
+            <div class="form-grid" style="margin-bottom: 1rem;">
+                <label>
+                    Upload Profile Photo (Cloudinary)
+                    <input type="file" id="prof-photo-file" accept="image/*">
+                </label>
+                <label>
+                    Profile Photo URL
+                    <input type="text" id="prof-photo-url">
+                </label>
+                <label>
+                    Email
+                    <input type="email" id="prof-email-input">
+                </label>
+            </div>
+
+            <div id="profile-fields-list" class="messages-list" style="margin-bottom: 1rem;"></div>
+
+            <form id="profile-field-form" style="border-top: 1px solid var(--border); padding-top: 1rem;">
+                <h4 id="profile-field-form-title" style="margin-bottom: 0.75rem;">Add / Edit Info Field</h4>
+                <input type="hidden" id="prof-field-key">
+                <div class="form-grid">
+                    <label>Label (EN)<input type="text" id="prof-label-en" required></label>
+                    <label>Label (NE)<input type="text" id="prof-label-ne" required></label>
+                    <label>Value / Info (EN)<input type="text" id="prof-value-en" required></label>
+                    <label>Value / Info (NE)<input type="text" id="prof-value-ne" required></label>
+                    <label>Icon Class (optional)<input type="text" id="prof-icon-input" placeholder="fa-solid fa-award"></label>
+                </div>
+                <p id="profile-status" class="form-status"></p>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Field & Profile</button>
+                    <button type="button" id="profile-field-reset" class="btn-secondary">New Field</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Admin CRUD Modal (Section-Specific Format) -->
     <div id="crud-modal" class="modal-overlay" style="display: none;">
         <div class="modal-box modal-lg">
@@ -457,7 +509,6 @@
                 <input type="hidden" id="crud-id">
                 <input type="hidden" id="crud-section">
 
-                <!-- Shared: Bilingual Heading -->
                 <div class="form-grid" data-fields="all">
                     <label id="crud-title-en-label">
                         <span>Heading / Title (English)</span>
@@ -469,7 +520,6 @@
                     </label>
                 </div>
 
-                <!-- Shared: Bilingual Caption Heading -->
                 <div class="form-grid" data-fields="all">
                     <label>
                         Caption Heading (English, optional)
@@ -481,7 +531,6 @@
                     </label>
                 </div>
 
-                <!-- Shared: Bilingual Description / Overview -->
                 <div class="form-grid" data-fields="all">
                     <label id="crud-desc-en-label">
                         <span>Description / Overview (English)</span>
@@ -493,7 +542,6 @@
                     </label>
                 </div>
 
-                <!-- Media Div: Shown for home, about, leadership, fellowships, projects, casestudy -->
                 <div id="crud-media-group" data-fields="home about leadership fellowships projects casestudy">
                     <div class="form-grid">
                         <label>
@@ -517,7 +565,6 @@
                     </div>
                 </div>
 
-                <!-- Link Div: Shown for about, leadership, fellowships, projects, contact -->
                 <div id="crud-link-group" class="form-grid" data-fields="about leadership fellowships projects contact">
                     <label>
                         External Link / URL (optional)
@@ -525,7 +572,6 @@
                     </label>
                 </div>
 
-                <!-- Projects Only: Icon Class -->
                 <div id="crud-icon-group" class="form-grid" data-fields="projects">
                     <label>
                         Icon Class (Projects Card)
@@ -533,7 +579,6 @@
                     </label>
                 </div>
 
-                <!-- Case Study & Home Only: Impact / Extra Note -->
                 <div id="crud-impact-group" class="form-grid" data-fields="casestudy home">
                     <label>
                         Impact / Extra Note
@@ -564,6 +609,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=10"></script>
+    <script src="script.js?v=12"></script>
 </body>
 </html>
