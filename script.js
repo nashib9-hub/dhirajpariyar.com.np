@@ -63,6 +63,7 @@
         const navLinks = document.querySelector('.nav-links');
         const navbar = document.querySelector('.navbar');
         const adminToolbar = document.getElementById('admin-toolbar');
+        const adminToolbarLabel = document.getElementById('admin-toolbar-label');
 
         function syncScrollOffset() {
             const navHeight = navbar ? navbar.getBoundingClientRect().height : 70;
@@ -228,6 +229,90 @@
         setupSectionToggle('seeMoreLeadershipBtn', 'more-leadership');
         setupSectionToggle('seeMoreFellowshipsBtn', 'more-fellowships');
 
+        // Section-Specific Form Configuration
+        const SECTION_FORM_CONFIG = {
+            home: {
+                addLabel: 'Add Home Note',
+                editLabel: 'Edit Home Note',
+                titleEn: 'Note Heading (English)',
+                titleNe: 'नोट शीर्षक (नेपाली)',
+                descEn: 'Profile / Note Content (English)',
+                descNe: 'विवरण (नेपाली)'
+            },
+            about: {
+                addLabel: 'Add Activity',
+                editLabel: 'Edit Activity',
+                titleEn: 'Activity Title (English)',
+                titleNe: 'क्रियाकलाप शीर्षक (नेपाली)',
+                descEn: 'Activity Details (English)',
+                descNe: 'क्रियाकलाप विवरण (नेपाली)'
+            },
+            leadership: {
+                addLabel: 'Add Leadership Role',
+                editLabel: 'Edit Leadership Role',
+                titleEn: 'Role Title (English)',
+                titleNe: 'पद / भूमिका (नेपाली)',
+                descEn: 'Responsibility Summary (English)',
+                descNe: 'जिम्मेवारी विवरण (नेपाली)'
+            },
+            fellowships: {
+                addLabel: 'Add Fellowship',
+                editLabel: 'Edit Fellowship',
+                titleEn: 'Fellowship Title (English)',
+                titleNe: 'फेलोसिप शीर्षक (नेपाली)',
+                descEn: 'Program Summary (English)',
+                descNe: 'कार्यक्रम विवरण (नेपाली)'
+            },
+            projects: {
+                addLabel: 'Add Project',
+                editLabel: 'Edit Project',
+                titleEn: 'Project Name (English)',
+                titleNe: 'परियोजना नाम (नेपाली)',
+                descEn: 'Project Overview (English)',
+                descNe: 'परियोजना विवरण (नेपाली)'
+            },
+            casestudy: {
+                addLabel: 'Add Case Study',
+                editLabel: 'Edit Case Study',
+                titleEn: 'Case Study Title (English)',
+                titleNe: 'केस अध्ययन शीर्षक (नेपाली)',
+                descEn: 'Overview (English)',
+                descNe: 'अवलोकन (नेपाली)'
+            },
+            contact: {
+                addLabel: 'Add Contact Note',
+                editLabel: 'Edit Contact Note',
+                titleEn: 'Contact Label (English)',
+                titleNe: 'सम्पर्क शीर्षक (नेपाली)',
+                descEn: 'Contact Details (English)',
+                descNe: 'सम्पर्क विवरण (नेपाली)'
+            }
+        };
+
+        function applyCrudSectionFormat(section, isEdit = false) {
+            const cfg = SECTION_FORM_CONFIG[section] || SECTION_FORM_CONFIG.about;
+            const titleEl = document.getElementById('crud-modal-title');
+            const badgeEl = document.getElementById('crud-section-badge');
+
+            if (titleEl) titleEl.textContent = isEdit ? cfg.editLabel : cfg.addLabel;
+            if (badgeEl) badgeEl.textContent = String(section || 'about').toUpperCase();
+
+            const setLabelText = (id, text) => {
+                const span = document.querySelector(`#${id} span`);
+                if (span) span.textContent = text;
+            };
+            setLabelText('crud-title-en-label', cfg.titleEn);
+            setLabelText('crud-title-ne-label', cfg.titleNe);
+            setLabelText('crud-desc-en-label', cfg.descEn);
+            setLabelText('crud-desc-ne-label', cfg.descNe);
+
+            document.querySelectorAll('#crud-form [data-fields]').forEach(group => {
+                const allowed = (group.getAttribute('data-fields') || '').split(/\s+/);
+                const visible = allowed.includes('all') || allowed.includes(section);
+                group.style.display = visible ? '' : 'none';
+            });
+        }
+
         // Extra CRUD Items
         const extraStore = {
             home: [],
@@ -241,14 +326,14 @@
 
         let isAdmin = Boolean(sessionStorage.getItem('adminToken'));
 
-function escapeHTML(str = '') {
-    return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-}
+        function escapeHTML(str = '') {
+            return String(str)
+                .replace(/&/g, '&')
+                .replace(/</g, '<')
+                .replace(/>/g, '>')
+                .replace(/"/g, '"')
+                .replace(/'/g, ''');
+        }
 
         function extraActionsHTML(section, id) {
             if (!isAdmin) return '';
@@ -385,6 +470,12 @@ function escapeHTML(str = '') {
 
         function updateAdminUI() {
             if (adminToolbar) adminToolbar.style.display = isAdmin ? 'flex' : 'none';
+            if (adminToolbarLabel) {
+                const savedId = sessionStorage.getItem('adminId');
+                adminToolbarLabel.textContent = isAdmin
+                    ? (savedId ? `Admin Mode Active (${savedId})` : 'Admin Mode Active')
+                    : 'Admin Mode Active';
+            }
             document.querySelectorAll('.admin-add-btn').forEach(btn => {
                 btn.style.display = isAdmin ? 'inline-flex' : 'none';
             });
@@ -429,6 +520,7 @@ function escapeHTML(str = '') {
                     const data = await res.json().catch(() => ({}));
                     if (res.ok && data.token) {
                         sessionStorage.setItem('adminToken', data.token);
+                        sessionStorage.setItem('adminId', id);
                         isAdmin = true;
                         loginModal.style.display = 'none';
                         loginForm.reset();
@@ -446,6 +538,7 @@ function escapeHTML(str = '') {
         if (adminLogoutBtn) {
             adminLogoutBtn.addEventListener('click', () => {
                 sessionStorage.removeItem('adminToken');
+                sessionStorage.removeItem('adminId');
                 isAdmin = false;
                 if (messagesModal) messagesModal.style.display = 'none';
                 if (crudModal) crudModal.style.display = 'none';
@@ -475,10 +568,11 @@ function escapeHTML(str = '') {
 
         document.querySelectorAll('.admin-add-btn').forEach(btn => {
             btn.addEventListener('click', () => {
+                const section = btn.getAttribute('data-section') || 'about';
                 crudForm.reset();
                 document.getElementById('crud-id').value = '';
-                document.getElementById('crud-section').value = btn.getAttribute('data-section');
-                document.getElementById('crud-modal-title').textContent = `Add Item (${btn.getAttribute('data-section')})`;
+                document.getElementById('crud-section').value = section;
+                applyCrudSectionFormat(section, false);
                 if (crudStatus) {
                     crudStatus.textContent = '';
                     crudStatus.style.color = '';
@@ -492,7 +586,7 @@ function escapeHTML(str = '') {
             if (!item) return;
             document.getElementById('crud-id').value = item._id;
             document.getElementById('crud-section').value = section;
-            document.getElementById('crud-modal-title').textContent = `Edit Item (${section})`;
+            applyCrudSectionFormat(section, true);
             document.getElementById('crud-title-en').value = item.title_en || '';
             document.getElementById('crud-title-ne').value = item.title_ne || '';
             document.getElementById('crud-caption-en').value = item.caption_en || '';
@@ -528,12 +622,12 @@ function escapeHTML(str = '') {
                 const token = sessionStorage.getItem('adminToken');
                 if (!token) return;
 
-                const id = document.getElementById('crud-id').value;
-                const section = document.getElementById('crud-section').value;
+                const id = document.getElementById('crud-id')?.value || '';
+                const section = document.getElementById('crud-section')?.value || 'about';
                 const imageFileInput = document.getElementById('crud-image-file');
                 const videoFileInput = document.getElementById('crud-video-file');
-                let imageUrl = document.getElementById('crud-image').value.trim();
-                let videoUrl = document.getElementById('crud-video').value.trim();
+                let imageUrl = document.getElementById('crud-image')?.value?.trim() || '';
+                let videoUrl = document.getElementById('crud-video')?.value?.trim() || '';
 
                 try {
                     if (imageFileInput && imageFileInput.files && imageFileInput.files[0]) {
@@ -542,7 +636,8 @@ function escapeHTML(str = '') {
                             crudStatus.textContent = 'Uploading image to Cloudinary...';
                         }
                         imageUrl = await uploadMediaFile(imageFileInput.files[0], 'image', token);
-                        document.getElementById('crud-image').value = imageUrl;
+                        const imgInput = document.getElementById('crud-image');
+                        if (imgInput) imgInput.value = imageUrl;
                     }
 
                     if (videoFileInput && videoFileInput.files && videoFileInput.files[0]) {
@@ -551,22 +646,23 @@ function escapeHTML(str = '') {
                             crudStatus.textContent = 'Uploading video to Cloudinary...';
                         }
                         videoUrl = await uploadMediaFile(videoFileInput.files[0], 'video', token);
-                        document.getElementById('crud-video').value = videoUrl;
+                        const vidInput = document.getElementById('crud-video');
+                        if (vidInput) vidInput.value = videoUrl;
                     }
 
                     const payload = {
                         section,
-                        title_en: document.getElementById('crud-title-en').value.trim(),
-                        title_ne: document.getElementById('crud-title-ne').value.trim(),
-                        caption_en: document.getElementById('crud-caption-en').value.trim(),
-                        caption_ne: document.getElementById('crud-caption-ne').value.trim(),
-                        description_en: document.getElementById('crud-desc-en').value.trim(),
-                        description_ne: document.getElementById('crud-desc-ne').value.trim(),
+                        title_en: document.getElementById('crud-title-en')?.value?.trim() || '',
+                        title_ne: document.getElementById('crud-title-ne')?.value?.trim() || '',
+                        caption_en: document.getElementById('crud-caption-en')?.value?.trim() || '',
+                        caption_ne: document.getElementById('crud-caption-ne')?.value?.trim() || '',
+                        description_en: document.getElementById('crud-desc-en')?.value?.trim() || '',
+                        description_ne: document.getElementById('crud-desc-ne')?.value?.trim() || '',
                         imageUrl,
                         videoUrl,
-                        link: document.getElementById('crud-link').value.trim(),
-                        sub_en: document.getElementById('crud-sub-en').value.trim(),
-                        extra: { icon: document.getElementById('crud-icon').value.trim() }
+                        link: document.getElementById('crud-link')?.value?.trim() || '',
+                        sub_en: document.getElementById('crud-sub-en')?.value?.trim() || '',
+                        extra: { icon: document.getElementById('crud-icon')?.value?.trim() || '' }
                     };
 
                     const url = id ? `${API_BASE}/items/${id}` : `${API_BASE}/items`;
